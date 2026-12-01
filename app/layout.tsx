@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Archivo, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import { product } from "@/lib/product-data";
-import { MotionProvider } from "@/components/ui/motion-provider";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -26,6 +25,7 @@ const publicSans = Public_Sans({
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-plex-mono",
+  preload: false,
   weight: ["400", "500", "600"],
   display: "swap",
 });
@@ -95,7 +95,6 @@ export default function RootLayout({
       className={`${archivo.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg font-body text-ink">
-        <MotionProvider>
           <div className="flex min-h-full flex-col">
             <AnnouncementBar />
             <Navbar />
@@ -103,7 +102,6 @@ export default function RootLayout({
             <Footer />
             <StickyMobileCta />
           </div>
-        </MotionProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

@@ -1,8 +1,8 @@
 export const siteConfig = {
   brand: "PrimoScience",
   name: "PrimoScience K9",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://primoscience.ng",
-  canonicalPath: "/k9-multi-benefit-supplement/",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://k9multi.petshopplus.ng",
+  canonicalPath: "/",
   locale: "en_NG",
 
   navLinks: [

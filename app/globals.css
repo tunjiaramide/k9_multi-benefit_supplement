@@ -164,3 +164,34 @@ body {
   --tw-prose-th-borders: var(--color-bg-border);
   --tw-prose-td-borders: var(--color-bg-border);
 }
+
+/* Scroll reveal without JavaScript. Content is visible by default, and browsers
+   without view timelines simply skip the animation. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Large blurred, animated layers are expensive to composite on phones. */
+@media (max-width: 767px) {
+  .animate-drift,
+  .animate-drift-slow {
+    animation: none;
+  }
+
+  .grain::before {
+    display: none;
+  }
+}
